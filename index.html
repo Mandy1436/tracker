@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Expense Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="index.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.19.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <header>
+      <h1>Advanced Expense Tracker</h1>
+       <div class="header-controls">
+        <span class="welcome-message">Welcome, <b id="tg-username">User</b>!</span>
+        <div class="theme-switcher">
+          <input type="checkbox" id="theme-toggle" aria-label="Toggle theme">
+          <label for="theme-toggle" class="slider"></label>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <section class="balance-section">
+        <h2>Your Balance</h2>
+        <p id="balance" class="balance-amount">₹0.00</p>
+      </section>
+
+      <section class="inc-exp-container">
+        <div>
+          <h3>Income</h3>
+          <p id="money-plus" class="money plus">+₹0.00</p>
+        </div>
+        <div>
+          <h3>Expense</h3>
+          <p id="money-minus" class="money minus">-₹0.00</p>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3 id="form-title">Add new transaction</h3>
+        <form id="form">
+          <div class="form-control">
+            <label for="text">Description</label>
+            <input type="text" id="text" placeholder="Enter description..." autocomplete="off" required />
+          </div>
+           <div class="form-control">
+            <label for="category">Category</label>
+            <select id="category" required>
+                <option value="" disabled selected>Select a category</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Rent">Rent</option>
+                <option value="Groceries">Groceries</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Utilities">Utilities</option>
+                <option value="Salary">Salary</option>
+                <option value="Freelance">Freelance</option>
+                <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-control">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" placeholder="Enter amount..." min="0" step="0.01" required />
+          </div>
+          <div class="btn-container" id="add-btn-container">
+            <button class="btn income-btn" id="income-btn">Add Income</button>
+            <button class="btn expense-btn" id="expense-btn">Add Expense</button>
+          </div>
+          <div class="btn-container hidden" id="edit-btn-container">
+            <button class="btn update-btn" id="update-btn">Update Transaction</button>
+            <button type="button" class="btn cancel-btn" id="cancel-edit-btn">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="budget-section">
+        <h3>Monthly Budget Overview</h3>
+        <div class="budget-input-container">
+            <label for="budget-input">Set Monthly Budget (₹):</label>
+            <input type="number" id="budget-input" placeholder="e.g., 50000" min="0">
+            <button id="set-budget-btn" class="btn budget-btn">Set Budget</button>
+        </div>
+        <div class="budget-progress-container">
+            <div class="budget-progress-bar" id="budget-progress"></div>
+        </div>
+        <p id="budget-summary">Spent: ₹0.00 of ₹0.00</p>
+      </section>
+
+      <section class="data-management-section">
+        <h3>Data Management</h3>
+        <div class="btn-container">
+          <button class="btn" id="export-json-btn">Export as JSON</button>
+          <button class="btn" id="export-csv-btn">Export as CSV</button>
+          <button class="btn" id="export-txt-btn">Export as TXT</button>
+        </div>
+      </section>
+      
+      <section class="summary-section">
+        <h3>Spending by Category</h3>
+        <div id="category-summary">
+            <!-- Category summaries will be dynamically inserted here -->
+        </div>
+      </section>
+
+      <section class="history-section">
+        <h3>History</h3>
+        <ul id="list" class="list" aria-live="polite">
+          <!-- Transactions will be dynamically inserted here -->
+        </ul>
+      </section>
+    </div>
+
+    <script type="module" src="index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
